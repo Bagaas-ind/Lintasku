@@ -53,7 +53,7 @@ export async function clearActiveSession() {
   await AsyncStorage.removeItem(ACTIVE_SESSION_KEY);
 }
 
-async function processLocations(locations: Location.LocationObject[]) {
+export async function ingestLocationObjects(locations: Location.LocationObject[]) {
   const session = await readActiveSession();
   if (!session || session.isPaused) return;
 
@@ -94,7 +94,7 @@ if (!TaskManager.isTaskDefined(LOCATION_TASK)) {
       return;
     }
     const payload = data as { locations?: Location.LocationObject[] } | undefined;
-    if (payload?.locations?.length) await processLocations(payload.locations);
+    if (payload?.locations?.length) await ingestLocationObjects(payload.locations);
   });
 }
 
