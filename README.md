@@ -22,7 +22,7 @@ Lintasku is a free sports activity platform for runners, cyclists, trail runners
 ## Current foundation
 
 - Expo SDK 54, React Native, TypeScript, and Expo Router.
-- Supabase authentication and private activity storage.
+- Supabase authentication, private-by-default activity storage, and Row Level Security.\n- Community feed with opt-in public activity sharing, athlete follows, and kudos.
 - GPS recording foundation for running, cycling, and trail running.
 - Manual activity entry for swimming.
 - Separate browser GPS adapter for the web build.
@@ -67,7 +67,7 @@ The static web output is written to `dist/` and can be deployed to Vercel, Expo 
 
 ## Backend configuration
 
-Copy `.env.example` to `.env` and provide the Supabase project URL and publishable/anon key. Never put a Supabase service-role key in a client app. Apply the SQL migration in `supabase/migrations` before testing account and activity flows.
+Copy `.env.example` to `.env` and provide the Supabase project URL and publishable/anon key. Never put a Supabase service-role key in a client app. Apply the SQL migrations in `supabase/migrations` in filename order before testing account, activity, and community flows. The social migration adds follows and kudos; GPS coordinates remain private to the activity owner.
 
 ## Important limitations
 
