@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Lintasku",
+  "short_name": "Lintasku",
+  "description": "Catat aktivitas lari, bersepeda, trail run, dan renang secara gratis.",
+  "lang": "id-ID",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#B7F34A",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/lintasku-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
