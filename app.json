@@ -6,9 +6,9 @@
       "expo-router",
       ["expo-location",{
         "locationWhenInUsePermission":"Lintasku menggunakan lokasi saat kamu merekam aktivitas olahraga.",
-        "locationAlwaysAndWhenInUsePermission":"Lokasi latar belakang hanya diperlukan saat sesi olahraga sedang direkam.",
-        "isIosBackgroundLocationEnabled":false,
-        "isAndroidBackgroundLocationEnabled":false
+        "locationAlwaysAndWhenInUsePermission":"Izinkan lokasi sepanjang waktu agar rekaman olahraga tetap berjalan saat layar terkunci atau aplikasi berada di latar belakang.",
+        "isIosBackgroundLocationEnabled":true,
+        "isAndroidBackgroundLocationEnabled":true
       }]
     ],
     "experiments":{"typedRoutes":true},
