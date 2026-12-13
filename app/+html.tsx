@@ -1,11 +1,9 @@
-import { ScrollViewStyleReset, useServerDocumentContext } from "expo-router/html";
+import { ScrollViewStyleReset } from "expo-router/html";
 import type { PropsWithChildren } from "react";
 
 export default function Root({ children }: PropsWithChildren) {
-  const { headNodes, bodyNodes, htmlAttributes, bodyAttributes } = useServerDocumentContext();
-
   return (
-    <html lang="id" {...htmlAttributes}>
+    <html lang="id">
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -16,12 +14,8 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="icon" href="/lintasku-icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/lintasku-icon.svg" />
         <ScrollViewStyleReset />
-        {headNodes}
       </head>
-      <body {...bodyAttributes}>
-        {children}
-        {bodyNodes}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
