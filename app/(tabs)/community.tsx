@@ -78,4 +78,33 @@ export default function CommunityScreen(){
   <Text style={s.foot}>Jaga ruang ini tetap positif. Hormati privasi dan perjalanan setiap orang.</Text>
  </ScrollView>;
 }
-const s=StyleSheet.create({page:{flex:1,backgroundColor:"#FFF"},content:{padding:21,paddingTop:29,paddingBottom:40},kicker:{color:"#789F27",fontSize:10,fontWeight:"900",letterSpacing:1.5},title:{color:"#171914",fontSize:29,fontWeight:"900",letterSpacing:-.8,marginTop:8},subtitle:{color:"#777D72",fontSize:13,lineHeight:20,marginTop:7},banner:{backgroundColor:"#171914",borderRadius:18,padding:19,marginTop:21,marginBottom:24},bannerTitle:{color:"#B7F34A",fontSize:16,fontWeight:"900"},bannerText:{color:"#D0D4C9",fontSize:12,lineHeight:19,marginTop:7},sectionRow:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",marginBottom:12},section:{color:"#171914",fontSize:17,fontWeight:"900"},small:{color:"#92988D",fontSize:9,fontWeight:"900",letterSpacing:1},center:{alignItems:"center",padding:28},muted:{color:"#777D72",fontSize:12,lineHeight:19,marginTop:7},empty:{backgroundColor:"#F5F6F3",borderRadius:16,padding:22,alignItems:"center"},emptyTitle:{color:"#171914",fontSize:14,fontWeight:"900",textAlign:"center"},card:{backgroundColor:"#FFF",borderWidth:1,borderColor:"#E8EBE4",borderRadius:17,padding:15,marginBottom:12},cardHead:{flexDirection:"row",alignItems:"center"},avatar:{width:39,height:39,borderRadius:14,backgroundColor:"#EAF6D4",alignItems:"center",justifyContent:"center"},avatarText:{color:"#55771C",fontSize:16,fontWeight:"900"},userCopy:{flex:1,marginLeft:10},userName:{color:"#171914",fontSize:13,fontWeight:"900"},meta:{color:"#858B80",fontSize:10,marginTop:3},follow:{backgroundColor:"#EAF5D6",paddingHorizontal:12,paddingVertical:8,borderRadius:10},followText:{color:"#405D16",fontSize:10,fontWeight:"900"},activityTitle:{color:"#171914",fontSize:15,fontWeight:"900",marginTop:16},metrics:{flexDirection:"row",gap:40,backgroundColor:"#F5F6F3",borderRadius:12,padding:13,marginTop:12},metricValue:{color:"#171914",fontSize:18,fontWeight:"900"},metricLabel:{color:"#858B80",fontSize:9,fontWeight:"900",letterSpacing:.8,marginTop:3},cardFoot:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",marginTop:13},visibility:{color:"#92988D",fontSize:9},kudos:{paddingVertical:5,paddingHorizontal:8},kudosText:{color:"#5C7D22",fontSize:12,fontWeight:"900"},foot:{color:"#92988D",fontSize:10,textAlign:"center",marginTop:16}});
+const s=StyleSheet.create({
+ page:{flex:1,backgroundColor:"#F7F8F5"},content:{padding:22,paddingTop:28,paddingBottom:42},
+ kicker:{color:"#858B80",fontSize:9,fontWeight:"900",letterSpacing:1.5},
+ title:{color:"#171A16",fontSize:30,fontWeight:"900",letterSpacing:-1,marginTop:8},
+ subtitle:{color:"#858B80",fontSize:12,lineHeight:19,marginTop:7,maxWidth:310},
+ banner:{backgroundColor:"#171A16",borderRadius:20,padding:20,marginTop:22,marginBottom:25},
+ bannerTitle:{color:"#C7F36B",fontSize:16,fontWeight:"900",letterSpacing:-.3},
+ bannerText:{color:"#C0C6B9",fontSize:11,lineHeight:18,marginTop:7},
+ sectionRow:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",marginBottom:13},
+ section:{color:"#171A16",fontSize:16,fontWeight:"900"},small:{color:"#92988D",fontSize:8,fontWeight:"900",letterSpacing:1},
+ center:{alignItems:"center",padding:28},muted:{color:"#858B80",fontSize:11,lineHeight:18,marginTop:7,textAlign:"center"},
+ empty:{backgroundColor:"#FFFFFF",borderWidth:1,borderColor:"#E8EBE3",borderRadius:17,padding:22,alignItems:"center"},
+ emptyTitle:{color:"#171A16",fontSize:14,fontWeight:"900",textAlign:"center"},
+ card:{backgroundColor:"#FFFFFF",borderWidth:1,borderColor:"#E8EBE3",borderRadius:18,padding:15,marginBottom:12},
+ cardHead:{flexDirection:"row",alignItems:"center"},
+ avatar:{width:40,height:40,borderRadius:14,backgroundColor:"#EEF5E5",alignItems:"center",justifyContent:"center"},
+ avatarText:{color:"#526D2B",fontSize:15,fontWeight:"900"},
+ userCopy:{flex:1,marginLeft:10},userName:{color:"#171A16",fontSize:12,fontWeight:"900"},
+ meta:{color:"#92988D",fontSize:10,marginTop:4},
+ follow:{backgroundColor:"#EEF5E5",paddingHorizontal:12,paddingVertical:8,borderRadius:10},
+ followText:{color:"#526D2B",fontSize:10,fontWeight:"900"},
+ activityTitle:{color:"#171A16",fontSize:15,fontWeight:"900",marginTop:17},
+ metrics:{flexDirection:"row",gap:38,backgroundColor:"#F7F8F5",borderRadius:13,padding:14,marginTop:12},
+ metricValue:{color:"#171A16",fontSize:18,fontWeight:"900",letterSpacing:-.4},
+ metricLabel:{color:"#92988D",fontSize:8,fontWeight:"900",letterSpacing:.8,marginTop:4},
+ cardFoot:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",marginTop:13},
+ visibility:{color:"#92988D",fontSize:8},kudos:{paddingVertical:5,paddingHorizontal:8},
+ kudosText:{color:"#5C7D22",fontSize:11,fontWeight:"900"},
+ foot:{color:"#A1A69D",fontSize:9,textAlign:"center",marginTop:18}
+});
