@@ -10,4 +10,21 @@ export default function SummaryScreen(){
   <Pressable onPress={()=>router.replace("/(tabs)")} style={s.button}><Text style={s.buttonText}>Kembali ke beranda</Text></Pressable>
  </View>;
 }
-const s=StyleSheet.create({page:{flex:1,backgroundColor:"#FFF",justifyContent:"center",padding:24},check:{width:54,height:54,borderRadius:18,backgroundColor:"#B7F34A",alignItems:"center",justifyContent:"center",marginBottom:18},checkText:{color:"#171914",fontSize:28,fontWeight:"900"},title:{color:"#171914",fontSize:31,fontWeight:"900",letterSpacing:-1},sub:{color:"#777D72",fontSize:14,lineHeight:21,marginTop:7},card:{backgroundColor:"#171914",borderRadius:20,padding:22,marginTop:26},label:{color:"#B7F34A",fontSize:10,fontWeight:"900",letterSpacing:1.2},distance:{color:"#FFF",fontSize:49,fontWeight:"900",marginTop:7},unit:{color:"#C5C9BF",fontSize:17,fontWeight:"700"},divider:{height:1,backgroundColor:"#3A3E36",marginVertical:18},row:{flexDirection:"row",gap:55},metricLabel:{color:"#A7ADA1",fontSize:10,fontWeight:"800",letterSpacing:1},metricValue:{color:"#FFF",fontSize:21,fontWeight:"900",marginTop:6},note:{color:"#777D72",fontSize:12,lineHeight:19,marginTop:18},button:{backgroundColor:"#B7F34A",borderRadius:14,padding:17,alignItems:"center",marginTop:23},buttonText:{color:"#171914",fontSize:15,fontWeight:"900"}});
+const s=StyleSheet.create({
+ page:{flex:1,backgroundColor:"#F7F8F5",justifyContent:"center",padding:24},
+ check:{width:58,height:58,borderRadius:20,backgroundColor:"#C7F36B",alignItems:"center",justifyContent:"center",marginBottom:20},
+ checkText:{color:"#171A16",fontSize:29,fontWeight:"900"},
+ title:{color:"#171A16",fontSize:34,fontWeight:"900",letterSpacing:-1.4},
+ sub:{color:"#858B80",fontSize:13,lineHeight:20,marginTop:8},
+ card:{backgroundColor:"#171A16",borderRadius:23,padding:23,marginTop:27},
+ label:{color:"#C7F36B",fontSize:9,fontWeight:"900",letterSpacing:1.4},
+ distance:{color:"#FFFFFF",fontSize:52,fontWeight:"900",letterSpacing:-1.8,marginTop:8},
+ unit:{color:"#B8BEB2",fontSize:16,fontWeight:"700"},
+ divider:{height:1,backgroundColor:"#373D33",marginVertical:19},
+ row:{flexDirection:"row",gap:55},
+ metricLabel:{color:"#A8B09F",fontSize:9,fontWeight:"900",letterSpacing:.9},
+ metricValue:{color:"#FFFFFF",fontSize:20,fontWeight:"900",marginTop:7},
+ note:{color:"#858B80",fontSize:11,lineHeight:18,marginTop:18},
+ button:{backgroundColor:"#C7F36B",borderRadius:14,padding:17,alignItems:"center",marginTop:23},
+ buttonText:{color:"#171A16",fontSize:13,fontWeight:"900"}
+});

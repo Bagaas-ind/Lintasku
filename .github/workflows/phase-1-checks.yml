@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, "feat/phase-1-foundation"]
+    branches: [main, "feat/phase-1-foundation", "feat/pwa-companion"]
 
 jobs:
   validate:
@@ -16,9 +16,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
         run: npm install
       - name: Check Expo dependency compatibility
         run: npx expo install --check
       - name: TypeScript
         run: npm run typecheck
+      - name: Export web build
+        run: npm run build:web
