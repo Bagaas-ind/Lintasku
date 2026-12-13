@@ -19,45 +19,72 @@ Lintasku is a free sports activity platform for runners, cyclists, trail runners
 - Trail running
 - Swimming
 
+## Current foundation
+
+- Expo SDK 54, React Native, TypeScript, and Expo Router.
+- Supabase authentication and private activity storage.
+- GPS recording foundation for running, cycling, and trail running.
+- Manual activity entry for swimming.
+- Separate browser GPS adapter for the web build.
+- Installable web-app metadata and static web export configuration.
+
+## Platform strategy
+
+| Platform | Technology | Tracking capability |
+|---|---|---|
+| Android / iOS | Expo + React Native | Native location APIs; background tracking is the target |
+| Web / PWA | Expo Web | Browser geolocation while the app is open and active |
+
+The PWA is a companion experience, not a full replacement for the native app. Browser GPS can be paused or throttled when the tab is backgrounded, the screen is locked, or the browser is closed. Use the native app for dependable long-duration GPS sessions.
+
+## Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the native app:
+
+```bash
+npx expo start
+```
+
+Run the web companion:
+
+```bash
+npm run web
+```
+
+Create a production web export:
+
+```bash
+npm run build:web
+```
+
+The static web output is written to `dist/` and can be deployed to Vercel, Expo Hosting, or another static host.
+
+## Backend configuration
+
+Copy `.env.example` to `.env` and provide the Supabase project URL and publishable/anon key. Never put a Supabase service-role key in a client app. Apply the SQL migration in `supabase/migrations` before testing account and activity flows.
+
+## Important limitations
+
+- Browser GPS requires HTTPS (or localhost) and explicit location permission.
+- PWA GPS is foreground-only; background recording and reliable screen-off tracking require the native app.
+- Apply and test Supabase Row Level Security with separate accounts before allowing real users.
+- Physical-device testing is required before treating GPS recording as release-ready.
+
 ## Planned capabilities
 
-- GPS activity recording and activity history
-- Distance, duration, pace/speed, elevation, and progress statistics where applicable
+- Activity history and progress statistics
 - Personal records and goals
 - Community profiles and activity interactions
 - Challenges and leaderboards
 - Route discovery
 - Shareable cinematic activity recaps
 
-## Technology direction
-
-| Area | Planned technology |
-|---|---|
-| Mobile application | React Native + Expo |
-| Language | TypeScript |
-| Navigation | Expo Router |
-| Backend and authentication | Supabase |
-| Database and geospatial queries | PostgreSQL + PostGIS |
-| Maps | MapLibre |
-| Location and background tasks | Expo Location + Expo TaskManager |
-| Activity recap rendering | React Native Skia |
-
-Technology choices will be validated against platform support and real-device testing before core implementation.
-
-## Project status
-
-**Early planning / foundation.** Product scope, architecture, privacy, and tracking behavior are being defined before feature implementation.
-
-See [the product and technical blueprint](docs/BLUEPRINT.md) for the initial plan.
-
-## Development principles
-
-- Build in small, reviewable increments.
-- Test tracking on physical devices; simulator results are not enough.
-- Never expose Supabase service-role credentials in the client.
-- Enforce access control in the database with Row Level Security (RLS).
-- Do not publish or deploy changes without explicit approval.
-
 ## License
 
-MIT. See [LICENSE](LICENSE) once the license file is added.
+MIT. A license file will be added before public distribution.
