@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/providers/auth-provider";
@@ -79,7 +79,7 @@ export default function ProfileScreen() {
   const initial = name.trim().charAt(0).toUpperCase() || "L";
 
   return (
-    <View style={s.page}>
+    <ScrollView style={s.page} contentContainerStyle={s.content}>
       <Text style={s.kicker}>AKUN</Text>
       <Text style={s.title}>Profil kamu.</Text>
       <View style={s.card}>
@@ -118,12 +118,13 @@ export default function ProfileScreen() {
         </Pressable>
       ) : null}
       <Text style={s.version}>Lintasku · Gratis untuk semua</Text>
-    </View>
+    </ScrollView>
   );
 }
 
 const s = StyleSheet.create({
-  page: { flex: 1, backgroundColor: "#FFFFFF", padding: 22, paddingTop: 30 },
+  page: { flex: 1, backgroundColor: "#FFFFFF" },
+  content: { padding: 22, paddingTop: 30, paddingBottom: 40 },
   kicker: { color: "#789F27", fontSize: 11, fontWeight: "900", letterSpacing: 1.5 },
   title: { color: "#171914", fontSize: 29, fontWeight: "900", marginTop: 8, marginBottom: 22 },
   card: { alignItems: "center", backgroundColor: "#F5F6F3", borderRadius: 20, padding: 22 },
