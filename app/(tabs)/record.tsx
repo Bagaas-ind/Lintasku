@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 const sports = [
   { id: "running", name: "Lari", detail: "Jalan, treadmill, atau lintasan", icon: "walk-outline", tag: "GPS" },
   { id: "cycling", name: "Bersepeda", detail: "Road cycling dan bersepeda santai", icon: "bicycle-outline", tag: "GPS" },
-  { id: "trail_running", name: "Trail run", detail: "Jelajahi jalur dan medan alam", icon: "trail-sign-outline", tag: "GPS" },
+  { id: "trail_running", name: "Trail run", detail: "Jelajahi jalur dan medan alam", icon: "compass-outline", tag: "GPS" },
   { id: "swimming", name: "Renang", detail: "Catat jarak dan durasi sesi", icon: "water-outline", tag: "MANUAL" }
 ] as const;
 
