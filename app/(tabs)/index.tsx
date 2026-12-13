@@ -1,7 +1,8 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Link, router, useFocusEffect, type Href } from "expo-router";
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { supabase } from "@/lib/supabase";
+import { clearActiveSession, readActiveSession, stopLocationTracking } from "@/lib/activity-tracking";
 
 type Activity = {
   id: string;
@@ -48,6 +49,7 @@ export default function HomeScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [loadError, setLoadError] = useState("");
+  const recoveryPrompted = useRef(false);
 
   const loadHome = useCallback(async (pull = false) => {
     if (!supabase) {
@@ -94,6 +96,33 @@ export default function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       void loadHome();
+      if (recoveryPrompted.current) return;
+      recoveryPrompted.current = true;
+      void readActiveSession().then((session) => {
+        if (!session) return;
+        const sportName = sportNames[session.sport] ?? "aktivitas";
+        Alert.alert(
+          "Ada rekaman yang belum selesai",
+          `Lintasku menemukan sesi ${sportName} yang tersimpan di perangkat. Ingin melanjutkannya?`,
+          [
+            {
+              text: "Buang sesi",
+              style: "destructive",
+              onPress: () => {
+                void stopLocationTracking().finally(() => clearActiveSession());
+              }
+            },
+            {
+              text: "Lanjutkan rekaman",
+              onPress: () => router.push({
+                pathname: "/activity/recording",
+                params: { sport: session.sport, backgroundAllowed: "true" }
+              } as Href)
+            }
+          ],
+          { cancelable: false }
+        );
+      });
     }, [loadHome])
   );
 
