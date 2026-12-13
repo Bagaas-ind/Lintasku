@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name":"Lintasku","slug":"lintasku","scheme":"lintasku","version":"0.1.0",
+    "orientation":"portrait","userInterfaceStyle":"automatic","newArchEnabled":true,
+    "plugins":[
+      "expo-router",
+      ["expo-location",{
+        "locationWhenInUsePermission":"Lintasku menggunakan lokasi saat kamu merekam aktivitas olahraga.",
+        "locationAlwaysAndWhenInUsePermission":"Lokasi latar belakang hanya diperlukan saat sesi olahraga sedang direkam.",
+        "isIosBackgroundLocationEnabled":false,
+        "isAndroidBackgroundLocationEnabled":false
+      }]
+    ],
+    "experiments":{"typedRoutes":true},
+    "android":{"package":"id.bagaas.lintasku"},
+    "ios":{"bundleIdentifier":"id.bagaas.lintasku"}
+  }
+}
