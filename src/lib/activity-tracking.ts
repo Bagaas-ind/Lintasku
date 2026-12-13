@@ -118,8 +118,13 @@ export async function startLocationTracking() {
 }
 
 export async function stopLocationTracking() {
-  if (await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK)) {
-    await Location.stopLocationUpdatesAsync(LOCATION_TASK);
+  try {
+    if (await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK)) {
+      await Location.stopLocationUpdatesAsync(LOCATION_TASK);
+    }
+  } catch {
+    // TaskManager is unavailable in some Expo Go runtimes; foreground watchers
+    // are cleaned up by the recording screen itself.
   }
 }
 
