@@ -130,22 +130,22 @@ export default function HomeScreen() {
 
       <View style={s.statsHeader}>
         <Text style={s.section}>Ringkasan aktivitas</Text>
-        <Text style={s.period}>100 TERBARU</Text>
+        <Text style={s.period}>MAKS. 100 TERBARU</Text>
       </View>
       <View style={s.stats}>
         <View style={s.stat}>
           <Text style={s.statValue}>{activities.length}</Text>
-          <Text style={s.statLabel}>SESI</Text>
+          <Text style={s.statLabel}>SESI TERBARU</Text>
         </View>
         <View style={s.statDivider} />
         <View style={s.stat}>
           <Text style={s.statValue}>{(totalDistance / 1000).toFixed(1)}</Text>
-          <Text style={s.statLabel}>KM TOTAL</Text>
+          <Text style={s.statLabel}>KM TERBARU</Text>
         </View>
         <View style={s.statDivider} />
         <View style={s.stat}>
           <Text style={s.statValue}>{Math.floor(totalDuration / 3600)}h</Text>
-          <Text style={s.statLabel}>DURASI</Text>
+          <Text style={s.statLabel}>JAM TERBARU</Text>
         </View>
       </View>
 
