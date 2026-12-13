@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Link, router, useFocusEffect } from "expo-router";
+import { Link, router, useFocusEffect, type Href } from "expo-router";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { supabase } from "@/lib/supabase";
 
@@ -169,7 +169,7 @@ export default function HomeScreen() {
         </View>
       ) : (
         activities.map((activity) => (
-          <Pressable key={activity.id} onPress={() => router.push({ pathname: "/activity/[id]", params: { id: activity.id } })} style={({ pressed }) => [s.activity, pressed && { opacity: 0.65 }]}>
+          <Pressable key={activity.id} onPress={() => router.push({ pathname: "/activity/[id]", params: { id: activity.id } } as Href)} style={({ pressed }) => [s.activity, pressed && { opacity: 0.65 }]}>
             <View style={s.sportIcon}>
               <Text style={s.sportIconText}>{sportIcons[activity.sport_type] ?? "•"}</Text>
             </View>
