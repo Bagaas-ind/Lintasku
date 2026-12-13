@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
-import { Link, useFocusEffect } from "expo-router";
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Link, router, useFocusEffect } from "expo-router";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { supabase } from "@/lib/supabase";
 
 type Activity = {
@@ -75,7 +75,7 @@ export default function HomeScreen() {
         .select("id,sport_type,started_at,duration_seconds,distance_meters")
         .eq("user_id", user.id)
         .order("started_at", { ascending: false })
-        .limit(20)
+        .limit(100)
     ]);
 
     if (profileResult.data?.display_name) setDisplayName(profileResult.data.display_name);
@@ -130,7 +130,7 @@ export default function HomeScreen() {
 
       <View style={s.statsHeader}>
         <Text style={s.section}>Ringkasan aktivitas</Text>
-        <Text style={s.period}>SEMUA WAKTU</Text>
+        <Text style={s.period}>100 TERBARU</Text>
       </View>
       <View style={s.stats}>
         <View style={s.stat}>
@@ -169,7 +169,7 @@ export default function HomeScreen() {
         </View>
       ) : (
         activities.map((activity) => (
-          <View key={activity.id} style={s.activity}>
+          <Pressable key={activity.id} onPress={() => router.push({ pathname: "/activity/[id]", params: { id: activity.id } })} style={({ pressed }) => [s.activity, pressed && { opacity: 0.65 }]}>
             <View style={s.sportIcon}>
               <Text style={s.sportIconText}>{sportIcons[activity.sport_type] ?? "•"}</Text>
             </View>
@@ -181,7 +181,8 @@ export default function HomeScreen() {
               <Text style={s.activityDistance}>{((activity.distance_meters ?? 0) / 1000).toFixed(2)}</Text>
               <Text style={s.distanceUnit}>KM</Text>
             </View>
-          </View>
+            <Text style={s.rowArrow}>›</Text>
+          </Pressable>
         ))
       )}
 
@@ -228,5 +229,6 @@ const s = StyleSheet.create({
   distanceWrap: { alignItems: "flex-end" },
   activityDistance: { color: "#171914", fontSize: 15, fontWeight: "900" },
   distanceUnit: { color: "#858B80", fontSize: 9, fontWeight: "800", marginTop: 2 },
+  rowArrow: { color: "#A2A89D", fontSize: 23, marginLeft: 10 },
   foot: { color: "#969C91", fontSize: 11, textAlign: "center", marginTop: 27 }
 });
