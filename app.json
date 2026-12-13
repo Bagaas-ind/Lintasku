@@ -1,18 +1,46 @@
 {
   "expo": {
-    "name":"Lintasku","slug":"lintasku","scheme":"lintasku","version":"0.1.0",
-    "orientation":"portrait","userInterfaceStyle":"automatic","newArchEnabled":true,
-    "plugins":[
+    "name": "Lintasku",
+    "slug": "lintasku",
+    "scheme": "lintasku",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "plugins": [
       "expo-router",
-      ["expo-location",{
-        "locationWhenInUsePermission":"Lintasku menggunakan lokasi saat kamu merekam aktivitas olahraga.",
-        "locationAlwaysAndWhenInUsePermission":"Izinkan lokasi sepanjang waktu agar rekaman olahraga tetap berjalan saat layar terkunci atau aplikasi berada di latar belakang.",
-        "isIosBackgroundLocationEnabled":true,
-        "isAndroidBackgroundLocationEnabled":true
-      }]
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Lintasku menggunakan lokasi saat kamu merekam aktivitas olahraga.",
+          "locationAlwaysAndWhenInUsePermission": "Izinkan lokasi sepanjang waktu agar rekaman olahraga tetap berjalan saat layar terkunci atau aplikasi berada di latar belakang.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ]
     ],
-    "experiments":{"typedRoutes":true},
-    "android":{"package":"id.bagaas.lintasku"},
-    "ios":{"bundleIdentifier":"id.bagaas.lintasku"}
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "name": "Lintasku",
+      "shortName": "Lintasku",
+      "description": "Catat aktivitas lari, bersepeda, trail run, dan renang secara gratis.",
+      "lang": "id-ID",
+      "themeColor": "#B7F34A",
+      "backgroundColor": "#FFFFFF",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "/",
+      "scope": "/"
+    },
+    "android": {
+      "package": "id.bagaas.lintasku"
+    },
+    "ios": {
+      "bundleIdentifier": "id.bagaas.lintasku"
+    }
   }
 }
