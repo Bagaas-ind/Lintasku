@@ -264,3 +264,43 @@ Gate: recap output is accurate, readable, and does not reveal private location d
 - Should Android be the first field-test target while preserving iOS compatibility?
 - Should swimming start as manual-entry only, with device integrations evaluated later?
 - Should new activities default to private until the user explicitly changes visibility?
+
+## 11. MVP acceptance checklist
+
+Use this checklist to decide whether a capability is ready to move from development to testing. A screen existing is not enough to mark a feature complete.
+
+### Authentication and profile
+- [ ] A user can register, sign in, sign out, and recover from an expired session.
+- [ ] Profile records are associated with the authenticated user ID.
+- [ ] One user cannot read or modify another user's private profile data.
+
+### Activity recording
+- [ ] Recording starts only after an explicit user action.
+- [ ] The app explains location permission before requesting it.
+- [ ] Permission denied, location disabled, and poor accuracy states are visible and actionable.
+- [ ] Pause and resume do not add duplicate time or route points.
+- [ ] An interrupted session can be recovered or is clearly reported as unavailable.
+- [ ] Implausible GPS jumps and inaccurate samples are handled without silently presenting false precision.
+- [ ] Finish and discard are separate, clearly labeled actions.
+
+### Activity history and privacy
+- [ ] A saved activity belongs to exactly one authenticated owner.
+- [ ] New activities default to private.
+- [ ] Visibility changes are enforced by database authorization, not only by hiding UI elements.
+- [ ] Route details are hidden from people who are not allowed to view the activity.
+- [ ] Retry/sync operations do not create duplicate activities or points.
+
+### Sport-specific data
+- [ ] Running, cycling, and trail running show only metrics supported by recorded data.
+- [ ] Swimming sessions can be entered manually in the MVP.
+- [ ] The app does not claim phone GPS provides accurate underwater swim tracking.
+
+### Release readiness
+- [ ] Automated tests cover ownership, visibility, and duplicate-sync behavior.
+- [ ] GPS behavior is tested on physical devices for each supported platform.
+- [ ] Loading, empty, offline, permission, and error states are reviewed.
+- [ ] No service-role key or other privileged secret is bundled in the client.
+- [ ] Account deletion and location-data retention behavior are documented before public launch.
+
+Keep unchecked items unchecked until they have been implemented and verified. This checklist is a release gate, not a statement that the features already exist.
+
